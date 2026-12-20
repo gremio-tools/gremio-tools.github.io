@@ -1,4 +1,7 @@
 Gremio
 Copyright 2026 The Gremio authors
 
-The code is under the Apache License 2.0 (see LICENSE). The Gremio name and logo are not covered by it: see https://github.com/gremio-tools/brand/blob/main/TRADEMARKS.md
+The code is under the Apache License 2.0 (see LICENSE). The Gremio logo files
+come from https://github.com/gremio-tools/brand and are under CC BY 4.0.
+Neither license grants rights to the Gremio name or logo as a mark: see
+https://github.com/gremio-tools/brand/blob/main/TRADEMARKS.md
