@@ -86,6 +86,39 @@ a:focus-visible { outline: var(--rule) solid var(--accent); outline-offset: 4px;
          display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-8); }
 .close div { display: grid; gap: var(--space-3); }
 
+.top nav a[aria-current="page"] { text-decoration: underline; }
+
+/* Why page: a short essay */
+.essay-open { display: grid; gap: var(--space-8); padding-top: var(--space-16); padding-bottom: var(--space-16); }
+.essay-open h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); max-width: 16ch; }
+.essay-open .lede { font-size: var(--text-xl); line-height: 1.45; max-width: 40ch; }
+.essay-part { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--space-12);
+              padding-top: var(--space-12); padding-bottom: var(--space-12); border-top: 1px solid var(--border); }
+.essay-part h2 { font-size: var(--text-2xl); }
+.essay-body { display: grid; gap: var(--space-6); }
+.essay-body p { max-width: 52ch; font-size: 1.25rem; line-height: 1.5; }
+.essay-history { background: var(--tinta); color: var(--papel); margin: var(--space-12) 0; }
+@media (prefers-color-scheme: dark) { .essay-history { background: var(--tinta-2); } }
+.essay-history .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--space-12);
+                       padding-top: var(--space-24); padding-bottom: var(--space-24); }
+.essay-history .muted { color: var(--papel-suave); }
+.essay-history p { font-size: var(--text-xl); line-height: 1.45; }
+.essay-audiences { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--space-12);
+                   margin-bottom: var(--space-12); border-top: 6px solid var(--text); }
+.audience { display: grid; gap: var(--space-4); align-content: start; padding: var(--space-8) var(--space-8) var(--space-8) 0; }
+.audience + .audience { padding-left: var(--space-8); border-left: 1px solid var(--border); }
+.audience h2 { font-size: var(--text-2xl); }
+.why .more { font: 500 var(--text-lg)/1 var(--font-display); }
+.why .more:hover { color: var(--accent-text); }
+
+@media (max-width: 860px) {
+  .essay-part, .essay-history .wrap { grid-template-columns: 1fr; gap: var(--space-6); }
+  .essay-history .wrap { padding-top: var(--space-16); padding-bottom: var(--space-16); }
+  .essay-audiences { grid-template-columns: 1fr; }
+  .audience, .audience + .audience { padding: var(--space-8) 0; border-left: 0; }
+  .audience + .audience { border-top: 1px solid var(--border); }
+}
+
 footer { border-top: 1px solid var(--border); }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4);
                padding-top: var(--space-8); padding-bottom: var(--space-12); font-size: var(--text-base); color: var(--text-muted); }
