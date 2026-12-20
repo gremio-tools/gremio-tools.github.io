@@ -65,11 +65,9 @@ a:focus-visible { outline: var(--rule) solid var(--accent); outline-offset: 4px;
          border-top: 6px solid var(--text); }
 .tool { display: grid; gap: var(--space-4); align-content: start; padding: var(--space-8) var(--space-8) var(--space-4) 0; }
 .tool + .tool { padding-left: var(--space-8); border-left: 1px solid var(--border); }
-.tool svg { width: 136px; height: 136px; margin-bottom: var(--space-4); overflow: visible; }
-.tool .ink { fill: none; stroke: var(--text); stroke-width: 6; }
-.tool .solid { fill: var(--text); }
-.tool .leaf { fill: var(--bg); stroke: var(--text); stroke-width: 6; }
-.tool .edge { fill: var(--accent); }
+.tool svg { width: 72px; height: 72px; margin-bottom: var(--space-2); }
+.tool .i { fill: var(--text); }
+.tool .a { fill: var(--accent); }
 .tool .named { font-family: var(--font-display); font-weight: 500; font-size: var(--text-xl); line-height: 1.25; }
 .tool p { font-size: var(--text-base); }
 
