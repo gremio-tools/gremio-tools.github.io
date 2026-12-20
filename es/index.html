@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gremio: herramientas para el oficio del software</title>
+<meta name="description" content="Herramientas open source y nativas de IA para equipos que construyen software y aún cuidan cómo se hace.">
+<meta property="og:title" content="Gremio: herramientas para el oficio del software">
+<meta property="og:description" content="Herramientas open source y nativas de IA para equipos que construyen software y aún cuidan cómo se hace.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gremio.tools/es/">
+<meta property="og:locale" content="es_ES">
+<link rel="alternate" hreflang="en" href="https://gremio.tools/">
+<link rel="alternate" hreflang="es" href="https://gremio.tools/es/">
+<link rel="alternate" hreflang="x-default" href="https://gremio.tools/">
+<script>
+  // Apply the saved theme before the page paints.
+  (function () {
+    try {
+      var t = localStorage.getItem("gremio-theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/gremio-avatar-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Jost:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tokens.css?v=3">
+<link rel="stylesheet" href="/styles.css?v=3">
+</head>
+<body>
+
+<header class="top wrap">
+  <a href="/es/" aria-label="Inicio de Gremio">
+    <img class="logo-light" src="/assets/gremio-logo.svg" alt="Gremio">
+    <img class="logo-dark" src="/assets/gremio-logo-dark.svg" alt="Gremio">
+  </a>
+  <nav aria-label="Principal">
+    <a href="#tools">Herramientas</a>
+    <a href="#why">Por qué</a>
+    <a href="https://github.com/gremio-tools">GitHub</a>
+  </nav>
+  <div class="prefs">
+    <div class="segmented" role="group" aria-label="Idioma">
+      <a href="/" lang="en" hreflang="en" data-lang-choice="en">EN</a>
+      <a href="/es/" lang="es" hreflang="es" aria-current="true" data-lang-choice="es">ES</a>
+    </div>
+    <div class="segmented" role="group" aria-label="Tema">
+      <button type="button" data-theme-choice="light" aria-label="Tema claro" title="Claro"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <button type="button" data-theme-choice="dark" aria-label="Tema oscuro" title="Oscuro"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 1 1 6.4 2.5a4.6 4.6 0 0 0 7.1 7.1Z" fill="currentColor"/></svg></button>
+      <button type="button" data-theme-choice="system" aria-label="Tema del sistema" title="Sistema"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11Z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <h1>Herramientas para el oficio del software.</h1>
+      <p>Open source, nativas de IA y hechas para quienes aún cuidan cómo se hace.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/gremio-tools">Ver en GitHub</a>
+        <a class="link" href="#tools">Ver las herramientas</a>
+      </div>
+    </div>
+    <svg class="hero-mark" viewBox="10 10 80 80" aria-hidden="true">
+      <path fill="currentColor" d="M75.46 24.54A36 36 0 1 0 84.58 60H71.82A24 24 0 1 1 66.97 33.03Z"/>
+      <path class="blade" d="M85 44H60L48 50L60 56H85Z"/>
+    </svg>
+  </section>
+
+  <section class="bench wrap" id="tools">
+    <div class="bench-intro">
+      <h2>Marcar, cortar, comprobar.</h2>
+      <p>El trabajo en el banco sigue un orden, y el software también. Cada herramienta hace un tipo de trabajo, con una interfaz pensada solo para ese trabajo, y toma su nombre de la herramienta de mano que hace lo mismo.</p>
+    </div>
+
+    <ol class="tools">
+      <li class="tool">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <path class="ink" d="M6 60H114" style="stroke-width:10"/>
+          <path class="edge" d="M14 65H28L21 86Z"/>
+          <rect class="leaf" x="58" y="26" width="28" height="68"/>
+          <path class="ink" d="M72 26V12M62 12H82"/>
+        </svg>
+        <h3>Gramil</h3>
+        <div class="named">El gramil marca la línea antes del corte.</div>
+        <p class="muted">Marca qué construir: descubre funcionalidades y da forma a los cambios de producto antes de que se conviertan en trabajo.</p>
+        <span class="status planned">Planeada</span>
+      </li>
+      <li class="tool">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <rect class="ink" x="7" y="46" width="44" height="28"/>
+          <rect class="solid" x="54" y="49" width="7" height="22"/>
+          <path class="edge" d="M61 53H98L114 60L98 67H61Z"/>
+        </svg>
+        <h3>Gubia</h3>
+        <div class="named">La gubia talla hasta la línea.</div>
+        <p class="muted">Tállalo con tu aprendiz: construye el código con tus agentes y decide su forma.</p>
+        <span class="status">Disponible</span>
+      </li>
+      <li class="tool">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <rect class="leaf" x="18" y="84" width="92" height="16" rx="8" transform="rotate(-56 28 92)"/>
+          <rect class="leaf" x="18" y="84" width="92" height="16" rx="8" transform="rotate(-32 28 92)"/>
+          <rect class="leaf" x="18" y="84" width="92" height="16" rx="8" transform="rotate(-8 28 92)"/>
+          <circle class="edge" cx="28" cy="92" r="4.5"/>
+        </svg>
+        <h3>Galga</h3>
+        <div class="named">La galga comprueba la pieza contra su tolerancia.</div>
+        <p class="muted">Mide lo que está en marcha: opera y vigila tu infraestructura.</p>
+        <span class="status planned">Planeada</span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="guild">
+    <div class="wrap">
+      <div class="guild-head">
+        <h2>Gremio es lo que instalas.</h2>
+        <span class="status">Disponible</span>
+      </div>
+      <div class="guild-body">
+        <p>Una instalación para tu empresa. Cada negocio o vertical tiene su propia organización, con su gente, sus proyectos y sus reglas. Cada persona trabaja con sus propios agentes, y las herramientas parten de esa base común.</p>
+        <p class="muted">Cada persona usa las herramientas que su trabajo necesita. Una misma persona puede usar varias.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="why wrap" id="why">
+    <div class="why-open">
+      <h2>El software ya tiene fábrica. Todavía necesita una mano.</h2>
+      <p>Las fábricas de software se están asentando como la forma de hacer software. Los agentes escriben el código, los pipelines lo despliegan y la línea no para. Funciona. Y también hace que todo salga igual.</p>
+    </div>
+
+    <div class="why-part">
+      <h3>Lo que la línea no sabe hacer</h3>
+      <div class="why-body">
+        <p>Escribir código nunca fue lo que hacía bueno al software. Saber qué necesita este negocio, qué va a aceptar esta gente y qué conviene dejar fuera: eso es criterio. Y el criterio no sale de una línea de montaje, por rápido que vaya.</p>
+      </div>
+    </div>
+
+    <div class="why-part why-history">
+      <h3>Esto ya lo hemos vivido</h3>
+      <div class="why-body">
+        <p>Cuando la industria llenó por primera vez las casas de objetos hechos en serie, el movimiento Arts and Crafts respondió. No rompiendo las máquinas, sino insistiendo en que alguien a quien le importara siguiera decidiendo qué se hacía, y cómo.</p>
+        <p class="muted">Más de un siglo después, lo hecho a mano es lo que más se valora. Las máquinas se quedaron. El oficio, también.</p>
+      </div>
+    </div>
+
+    <div class="why-part">
+      <h3>La persona sigue siendo la artesana</h3>
+      <div class="why-body">
+        <p>Ser artesano del software significaba escribir buen código a mano. Esa parte está cambiando para siempre. Lo que queda es todo lo demás: decidir la forma del trabajo, fijar el nivel de exigencia y juzgar si el resultado es el correcto.</p>
+        <p class="muted">En Gremio, los agentes son aprendices. Marcan, tallan y miden, rápido y sin cansarse. Una persona decide qué se construye, guía el trabajo y le da el visto bueno. Puede que ya no escribas el código. Sigues siendo quien lo hace.</p>
+      </div>
+    </div>
+
+    <div class="why-audiences">
+      <div class="audience">
+        <h3>Para equipos</h3>
+        <p>Software a la medida de tu negocio, no del negocio medio. Tus reglas, tu contexto y tu nivel de exigencia acompañan cada trabajo, para que lo que construyen tus agentes refleje cómo trabajas.</p>
+        <p class="muted">La velocidad de la fábrica, sin que todo salga igual.</p>
+      </div>
+      <div class="audience">
+        <h3>Para desarrolladores</h3>
+        <p>Tu oficio no desaparece. Sube de nivel: de teclear código a decidir qué construir, dirigir el trabajo y juzgar si está bien.</p>
+        <p class="muted">Herramientas pensadas para ese trabajo, una para cada cosa, para que nada se interponga entre tú y tu criterio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="close">
+      <div>
+        <h2>Hecho en abierto.</h2>
+        <p class="muted">Sigue el trabajo, o súmate, en GitHub.</p>
+      </div>
+      <a class="button" href="https://github.com/gremio-tools">Ver en GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Gremio es open source.</span>
+    <a href="https://github.com/gremio-tools">github.com/gremio-tools</a>
+  </div>
+</footer>
+
+<script src="/prefs.js?v=3" defer></script>
+</body>
+</html>

@@ -9,27 +9,59 @@
 <meta property="og:description" content="Open source, AI-native tools for teams that build software and still care how it's made.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gremio.tools/">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="assets/gremio-avatar-180.png">
+<link rel="alternate" hreflang="en" href="https://gremio.tools/">
+<link rel="alternate" hreflang="es" href="https://gremio.tools/es/">
+<link rel="alternate" hreflang="x-default" href="https://gremio.tools/">
+<script>
+  // Apply the saved theme before the page paints, and send first-time Spanish readers to /es/.
+  (function () {
+    try {
+      var t = localStorage.getItem("gremio-theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      var l = localStorage.getItem("gremio-lang");
+      if (!l) {
+        var langs = navigator.languages || [navigator.language || ""];
+        for (var i = 0; i < langs.length; i++) {
+          var c = String(langs[i]).slice(0, 2).toLowerCase();
+          if (c === "en" || c === "es") { l = c; break; }
+        }
+      }
+      if (l === "es") location.replace("/es/" + location.hash);
+    } catch (e) {}
+  })();
+</script>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/gremio-avatar-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Jost:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="/tokens.css?v=3">
+<link rel="stylesheet" href="/styles.css?v=3">
 </head>
 <body>
 
 <header class="top wrap">
   <a href="/" aria-label="Gremio home">
-    <img class="logo-light" src="assets/gremio-logo.svg" alt="Gremio">
-    <img class="logo-dark" src="assets/gremio-logo-dark.svg" alt="Gremio">
+    <img class="logo-light" src="/assets/gremio-logo.svg" alt="Gremio">
+    <img class="logo-dark" src="/assets/gremio-logo-dark.svg" alt="Gremio">
   </a>
   <nav aria-label="Main">
     <a href="#tools">Tools</a>
     <a href="#why">Why</a>
     <a href="https://github.com/gremio-tools">GitHub</a>
   </nav>
+  <div class="prefs">
+    <div class="segmented" role="group" aria-label="Language">
+      <a href="/" lang="en" hreflang="en" aria-current="true" data-lang-choice="en">EN</a>
+      <a href="/es/" lang="es" hreflang="es" data-lang-choice="es">ES</a>
+    </div>
+    <div class="segmented" role="group" aria-label="Theme">
+      <button type="button" data-theme-choice="light" aria-label="Light theme" title="Light"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <button type="button" data-theme-choice="dark" aria-label="Dark theme" title="Dark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 1 1 6.4 2.5a4.6 4.6 0 0 0 7.1 7.1Z" fill="currentColor"/></svg></button>
+      <button type="button" data-theme-choice="system" aria-label="System theme" title="System"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11Z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
 </header>
 
 <main>
@@ -167,5 +199,6 @@
   </div>
 </footer>
 
+<script src="/prefs.js?v=3" defer></script>
 </body>
 </html>

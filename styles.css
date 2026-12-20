@@ -16,13 +16,25 @@ a:focus-visible { outline: var(--rule) solid var(--accent); outline-offset: 4px;
 .muted { color: var(--text-muted); }
 
 /* Header */
-.top { display: flex; align-items: center; justify-content: space-between; padding-top: var(--space-8); padding-bottom: var(--space-8); }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-8); padding-top: var(--space-8); padding-bottom: var(--space-8); }
 .top img { display: block; height: 34px; width: auto; }
-.top nav { display: flex; gap: var(--space-8); font-family: var(--font-display); font-weight: 500; }
+.top nav { margin-left: auto; display: flex; gap: var(--space-8); font-family: var(--font-display); font-weight: 500; }
 .top nav a { text-decoration: none; }
 .top nav a:hover { text-decoration: underline; }
+.prefs { display: flex; align-items: center; gap: var(--space-3); }
+.segmented { display: inline-flex; border: 1px solid var(--border); border-radius: var(--radius); }
+.segmented a, .segmented button { display: inline-flex; align-items: center; justify-content: center; min-width: 2.25rem; height: 2rem;
+  padding: 0 var(--space-2); border: 0; background: none; color: var(--text-muted); cursor: pointer;
+  font: 500 var(--text-sm)/1 var(--font-display); letter-spacing: 0.04em; text-decoration: none; }
+.segmented > * + * { border-left: 1px solid var(--border); }
+.segmented a:hover, .segmented button:hover { color: var(--text); }
+.segmented [aria-current="true"], .segmented [aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.segmented svg { width: 16px; height: 16px; }
+.segmented a:focus-visible, .segmented button:focus-visible { outline: var(--rule) solid var(--accent); outline-offset: 2px; position: relative; }
 .top .logo-dark { display: none; }
-@media (prefers-color-scheme: dark) { .top .logo-light { display: none; } .top .logo-dark { display: block; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .top .logo-light { display: none; } :root:not([data-theme="light"]) .top .logo-dark { display: block; } }
+[data-theme="dark"] .top .logo-light { display: none; }
+[data-theme="dark"] .top .logo-dark { display: block; }
 
 /* Hero */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(200px, 30vw, 380px); gap: var(--space-12); align-items: center;
@@ -62,13 +74,11 @@ a:focus-visible { outline: var(--rule) solid var(--accent); outline-offset: 4px;
 .tool p { font-size: var(--text-base); }
 
 .status { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-base); margin-top: var(--space-2); }
-.status::before { content: ""; width: 11px; height: 11px; border-radius: var(--radius-round); background: var(--cardenillo); }
-@media (prefers-color-scheme: dark) { .status::before { background: #5FA08D; } }
+.status::before { content: ""; width: 11px; height: 11px; border-radius: var(--radius-round); background: var(--available); }
 .status.planned::before { background: none; box-shadow: inset 0 0 0 2px var(--boj); }
 
 /* The guild: inverted band */
-.guild { background: var(--tinta); color: var(--papel); }
-@media (prefers-color-scheme: dark) { .guild { background: var(--tinta-2); } }
+.guild { background: var(--band); color: var(--papel); }
 .guild .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-16);
                padding-top: var(--space-24); padding-bottom: var(--space-24); align-items: start; }
 .guild-head { display: grid; gap: var(--space-6); justify-items: start; }
@@ -114,6 +124,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .why-audiences { grid-template-columns: 1fr; }
   .audience, .audience + .audience { padding: var(--space-8) 0; border-left: 0; }
   .audience + .audience { border-top: 1px solid var(--border); }
+}
+@media (max-width: 720px) {
+  .top { column-gap: var(--space-4); }
+  .top nav { order: 3; flex-basis: 100%; margin-left: 0; }
+  .prefs { margin-left: auto; gap: var(--space-2); }
+  .top img { height: 28px; }
 }
 @media (max-width: 480px) {
   .wrap { padding-left: var(--space-6); padding-right: var(--space-6); }
